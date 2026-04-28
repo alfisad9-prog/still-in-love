@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>still in love</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Cormorant+Garamond:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+html, body {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    font-family: 'Cormorant Garamond', serif;
+    background: url('foto 7.jpeg') no-repeat center/cover;
+    color: white;
+}
+#rain {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 2;
+}
+
+/* OVERLAY */
+.overlay {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    backdrop-filter: blur(12px);
+    background: rgba(0,0,0,0.75);
+    z-index: 1;
+}
+
+/* CONTAINER */
+.container {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 20px;
+    margin: 20px;
+    background: rgba(255,255,255,0.07);
+    backdrop-filter: blur(20px);
+    border-radius: 20px;
+}
+
+/* TITLE */
+h2 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(1.8rem, 5vw, 2.5rem);
+}
+
+/* TEXT */
+p {
+    font-size: clamp(0.95rem, 3.5vw, 1.2rem);
+    line-height: 1.8;
+}
+
+/* 🔥 GLOW BUTTON */
+.btn {
+    margin-top: 20px;
+    padding: 14px 28px;
+    font-size: 1rem;
+    border-radius: 999px;
+    border: none;
+    background: rgba(255,255,255,0.15);
+    color: white;
+    cursor: pointer;
+    width: 80%;
+    max-width: 300px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* glow effect */
+.btn::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(120deg, transparent, rgba(255,255,255,0.6), transparent);
+    transition: 0.5s;
+}
+
+.btn:hover::before {
+    left: 100%;
+}
+
+/* neon glow */
+.btn:hover {
+    box-shadow: 0 0 10px white,
+                0 0 20px rgba(255,255,255,0.6),
+                0 0 30px rgba(255,255,255,0.4);
+    transform: scale(1.05);
+}
+
+/* SLIDER */
+.slider {
+    margin-top: 40px;
+    overflow: hidden;
+}
+.slide-track {
+    display: flex;
+    width: max-content;
+    animation: scroll 20s linear infinite;
+}
+.slide {
+    width: clamp(140px, 40vw, 200px);
+    height: clamp(220px, 60vw, 320px);
+    margin: 8px;
+    border-radius: 15px;
+    overflow: hidden;
+}
+.slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ANIMASI */
+@keyframes scroll {
+    100% { transform: translateX(-50%); }
+}
+
+/* MUSIC BUTTON */
+.music-control {
+    position: fixed;
+    bottom: 15px;
+    right: 15px;
+    z-index: 3;
+}
+</style>
+</head>
+
+<body>
+<canvas id="rain"></canvas>
+
+<div class="overlay"></div>
+
+<div class="container">
+    <h2>for u, nauraa</h2>
+
+    <p>
+    jujur aku mau kamu sekali lagi aku sadar tindakan aku jahat ke kamu aku kepengen kita balik lagi kayak dulu
+     ngebikin lembaran baru bersama,nge bikin hubungan baru lagi tanpa ada permasalahan kek dulu,aku dulu masih ke kanak kanak an sama kamu
+     masih belum berfikir dewasa ke kamu,bahkan sempet cari orang baru buat gantiin kamu,aku ga tau aku masih ada apa enggak di hati kamu
+     aku cuman pengen kita balik kayak dulu lagi,aku ga bisa bayangin betapa senang ny hati aku kalau kamu bilang 'iya' saat aku ngajak kamu balikan
+     aku juga ga bisa bayangin gimana aku nangis kalau aku cerita hari hari aku tanpa mu sama aku ga bisa bayangin gimana suara tangisan aku
+     pas aku ngaku kesalahan aku ke kamu,aku bener bener benerrrrr minta maaf ke kamu aku tau aku bukan tipe kamu tapi aku bakalan usahain jadi yang terbaik buat kamu
+     aku juga minta maaf kalau aku cuman bisa nyampein lewat web ini karena aku masih blm berani ngomong langsung ke kamu,saat malam aku selalu dengerin playlist 
+     yang ngingetin aku tentang kamu,aku mau balik lagi sama kamu,naw....
+    </p>
+
+    <button class="btn" onclick="scrollToKenangan()">the most beautiful women</button>
+
+    <div class="slider" id="kenangan">
+        <div class="slide-track">
+            <div class="slide"><img src="foto 1.jpeg"></div>
+            <div class="slide"><img src="foto 2.jpeg"></div>
+            <div class="slide"><img src="foto 3.jpeg"></div>
+            <div class="slide"><img src="foto 4.jpeg"></div>
+            <div class="slide"><img src="foto 5.jpeg"></div>
+        </div>
+    </div>
+</div>
+
+<!-- 🎧 MUSIC -->
+<audio id="music" loop>
+    <source src="tulus jatuh suka.mp3">
+</audio>
+
+<!-- 🌧️ RAIN SOUND -->
+<audio id="rainSound" loop>
+    <source src="rain.mp3">
+</audio>
+
+<div class="music-control">
+    <button class="btn" onclick="toggleAudio()">Play / Pause</button>
+</div>
+
+<script>
+// autoplay (harus klik dulu)
+document.body.addEventListener("click", () => {
+    document.getElementById("music").play().catch(()=>{});
+    document.getElementById("rainSound").volume = 0.4;
+    document.getElementById("rainSound").play().catch(()=>{});
+}, { once: true });
+
+function toggleAudio(){
+    let m = document.getElementById("music");
+    let r = document.getElementById("rainSound");
+
+    if(m.paused){
+        m.play();
+        r.play();
+    } else {
+        m.pause();
+        r.pause();
+    }
+}
+
+// scroll
+function scrollToKenangan(){
+    document.getElementById("kenangan").scrollIntoView({behavior:"smooth"});
+}
+// RAIN CANVAS
+const rain = document.getElementById("rain");
+const ctx = rain.getContext("2d");
+
+function resizeCanvas() {
+    rain.width = window.innerWidth;
+    rain.height = window.innerHeight;
+}
+resizeCanvas();
+window.addEventListener("resize", resizeCanvas);
+
+// buat titik hujan
+let drops = Array.from({length: 200}, () => ({
+    x: Math.random() * rain.width,
+    y: Math.random() * rain.height,
+    length: Math.random() * 20 + 10,
+    speed: Math.random() * 4 + 4
+}));
+
+function drawRain() {
+    ctx.clearRect(0, 0, rain.width, rain.height);
+    ctx.strokeStyle = "rgba(255,255,255,0.5)";
+    ctx.lineWidth = 1;
+
+    for (let d of drops) {
+        ctx.beginPath();
+        ctx.moveTo(d.x, d.y);
+        ctx.lineTo(d.x, d.y + d.length);
+        ctx.stroke();
+
+        d.y += d.speed;
+
+        if (d.y > rain.height) {
+            d.y = 0;
+            d.x = Math.random() * rain.width;
+        }
+    }
+
+    requestAnimationFrame(drawRain);
+}
+
+drawRain();
+</script>
+
+</body>
+</html>
